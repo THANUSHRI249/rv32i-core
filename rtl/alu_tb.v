@@ -25,6 +25,14 @@ module alu_tb;
     // zero flag test
     a = 9; b = 9; alu_ctrl = 4'b0001; #1;
     if (zero !== 1'b1) $display("FAIL: zero flag"); else $display("PASS: zero flag");
+    a = 6;  b = 3;  alu_ctrl = 4'b0100; check(5, "xor");
+    a = 3;  b = 5;  alu_ctrl = 4'b0101; check(1, "slt true");
+    a = 5;  b = 3;  alu_ctrl = 4'b0101; check(0, "slt false");
+    a = 32'hFFFFFFFF; b = 1; alu_ctrl = 4'b0101; check(1, "slt negative");
+    a = 1;  b = 4;  alu_ctrl = 4'b0110; check(16, "sll");
+    a = 16; b = 2;  alu_ctrl = 4'b0111; check(4, "srl");
+    a = 32'hFFFFFFF8; b = 1; alu_ctrl = 4'b1000; check(32'hFFFFFFFC, "sra");
+    a = 32'hFFFFFFF8; b = 1; alu_ctrl = 4'b0111; check(32'h7FFFFFFC, "srl negative");
 
 
     $finish;

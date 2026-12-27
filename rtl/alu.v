@@ -11,11 +11,11 @@ module alu(
       4'b0001: result = a - b;      // SUB
       4'b0010: result = a & b;      // AND
       4'b0011: result = a | b;      // OR
-      // 4'b0100: XOR  -> your turn
-      // 4'b0101: SLT  -> your turn
-      // 4'b0110: SLL  -> your turn
-      // 4'b0111: SRL  -> your turn
-      // 4'b1000: SRA  -> your turn
+      4'b0100: result = a ^ b;                                  // XOR
+      4'b0101: result = ($signed(a) < $signed(b)) ? 32'd1 : 32'd0;  // SLT
+      4'b0110: result = a << b[4:0];                            // SLL
+      4'b0111: result = a >> b[4:0];                            // SRL
+      4'b1000: result = $signed(a) >>> b[4:0];                  // SRA
       default: result = 32'b0;
     endcase
   end
